@@ -26,8 +26,6 @@ _lcd_out:
     ld      d,0
     ld      hl,LCDTBL
     add     hl,de
-    rim
-    push    af
     di
     call    LCDSEL
     ld      a,(_lcd_addr)
@@ -35,11 +33,9 @@ _lcd_out:
     ld      e,5
     ld      hl,_lcd_buf
     call    LCDPUT
-    pop     af
-    and     8               ; interrupts were enabled?
-    jp      z,lo1
-    ei
-lo1:
+    ei                      ; the game always draws with interrupts on. (Don't
+                            ; test RIM bit 3 for it: VirtualT returns it
+                            ; inverted, and the keyboard scan would stop.)
     pop     bc
     ret
 
